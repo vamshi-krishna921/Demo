@@ -1,0 +1,84 @@
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+import java.util.Set;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+
+public class DayTwo {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>();
+        list.add(11);
+        list.add(22);
+        list.add(99);
+        list.add(33);
+        list.add(2);
+        list.add(66);
+        list.add(100);
+        list.add(12);
+        // TODO First largest elem
+        // int largest = list.stream()
+        // .sorted(Comparator.reverseOrder())
+        // .findFirst()
+        // .get();
+        // System.out.println(largest);
+        // TODO second largest elem
+        // int secLargest = list.stream()
+        // .sorted(Comparator.reverseOrder())
+        // .distinct()
+        // .skip(1)
+        // .findFirst()
+        // .get();
+        // System.out.println(secLargest);
+        // TODO nth largest elem
+        // Scanner sc = new Scanner(System.in);
+        // System.out.println("Enter the no of largest elem to find: ");
+        // int val = sc.nextInt();
+        // if (val <= list.size()) {
+        //     int result = list.stream()
+        //             .sorted(Comparator.reverseOrder())
+        //             .distinct()
+        //             .skip(val - 1)
+        //             .findFirst()
+        //             .get();
+        //     System.out.println(result);
+        // }else{
+        //     System.out.println("The value exceeding the size of list. Please retry again");
+        // }
+
+        // *Map
+        // TODO print key valu pairs using streams
+        Map<String,String> map = new HashMap<>();
+        map.put("Ramu", "Hyderabad");
+        map.put("Raghu", "Ramancha");
+        map.put("Raju", "Warangal");
+        // entrySet() (To print key value pairs)
+        // map.entrySet()
+        //     .stream()
+        //     .forEach(val -> System.out.println(val.getKey() + " - "  + val.getValue()));
+            
+        // // keySet() (to print keys)
+        // map.keySet()
+        //     .stream()
+        //     .forEach(val -> System.out.println(val));
+        // // values() (to print values)
+        // map.values()
+        //     .stream()
+        //     .forEach(val -> System.out.println(val));
+
+        // * add keys and vals to set
+        Set<String> keys = map.keySet()
+                .stream()
+                .collect(Collectors.toSet());
+        System.out.println(keys);
+
+        Set<String> values = map.values()
+                .stream()
+                .collect(Collectors.toSet());
+        System.out.println(values);
+
+    }
+}
